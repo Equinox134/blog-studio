@@ -8,7 +8,7 @@ import yaml
 
 ROOT = Path(__file__).parent.resolve()
 HOME = Path(os.environ.get('BLOG_STUDIO_HOME', Path(os.getenv('LOCALAPPDATA', Path.home())) / 'EquinoxBlogStudio')).resolve()
-OWNER = 'Equinox134/equinox134.github.io'
+OWNER = 'You/yourblog.github.io'
 REMOTE = 'https://github.com/' + OWNER + '.git'
 BRANCH = 'master'
 IMAGE_EXT = {'.png','.jpg','.jpeg','.gif','.webp','.svg','.avif','.bmp'}
