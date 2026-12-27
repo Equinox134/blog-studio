@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="studio-token" content="__TOKEN__"><title>Equinox · Blog Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand"><div class="mark">E<span>.</span></div><div><strong>Blog Studio</strong><small>Equinox134 / Chirpy</small></div></div><div class="top-actions"><a href="https://equinox134.github.io" target="_blank" rel="noopener">View blog ↗</a><a href="https://github.com/Equinox134/equinox134.github.io/actions" target="_blank" rel="noopener">Deployments ↗</a><button id="settings" class="subtle">Repository</button></div></header>
+<div class="layout"><aside><button id="new" class="primary full">＋ New article</button><button id="import" class="full">Import Markdown</button><input type="file" id="importFile" accept=".md,.markdown,.txt" hidden><div class="search"><input id="search" placeholder="Search posts and drafts" aria-label="Search posts and drafts"></div><details class="side-section" open><summary><span>Drafts</span><span id="draftCount"></span></summary><div id="draftList" class="list"></div></details><details class="side-section" open><summary><span>Published</span><span id="postCount"></span></summary><div id="postList" class="list"></div></details><div class="side-bottom"><span id="connection" class="dot"></span><span id="repoLabel">Not connected</span></div></aside>
+<main><section id="welcome" class="welcome"><div class="mark large">E<span>.</span></div><h1>Make space for ideas.</h1><p>Write technical articles, organize notes, and publish to your existing Jekyll blog.</p><button class="primary" id="start">Write an article</button><button id="connectWelcome">Connect local repository</button></section>
+<section id="editor" hidden><div class="article-head"><div><span id="kind" class="eyebrow">LOCAL DRAFT</span><input id="title" placeholder="Untitled article" aria-label="Article title"><span id="filename" class="filename"></span></div><div class="article-actions"><span id="saveStatus" role="status">Saved locally</span><button id="save">Save draft</button><button id="publish" class="primary">Review & publish ↗</button></div></div>
+<details id="meta" open><summary>Post details</summary><div class="meta-grid"><label>Date<input id="date" type="date"></label><label>Author<input id="author"></label><label>Categories <small>comma separated</small><input id="categories" placeholder="Math, Graph Theory"></label><label>Tags <small>comma separated</small><input id="tags" placeholder="Computer, Science"></label><label class="wide">Excerpt<input id="excerpt" placeholder="Brief description of the article"></label><div class="toggles"><label><input id="math" type="checkbox"> MathJax</label><label><input id="mermaid" type="checkbox"> Mermaid</label></div></div></details>
+<div class="toolbar">
+<div id="formatTools">
+  <button data-insert="bold" title="Bold"><b>B</b></button><button data-insert="italic" title="Italic"><i>I</i></button><button data-insert="heading" title="Heading">H₂</button>
+  <button id="quoteText" type="button" title="Quote selected lines">Quote</button>
+  <button id="insertLink" type="button">Link</button>
+  <button data-insert="code" title="Code block">&lt;/&gt;</button><button data-insert="math" title="Equation">∑</button><button data-insert="diagram" title="Mermaid">◇</button>
+  <button id="image" title="Insert image">▧ Image</button><input type="file" id="imageFile" accept="image/*,.svg" hidden multiple>
+  <button id="captionImage" type="button">Caption</button>
+  <select id="alignContent" aria-label="Align text or image">
+    <option value="">Align</option>
+    <optgroup label="Text"><option value="text-left">Text left</option><option value="text-center">Text center</option><option value="text-right">Text right</option><option value="text-justify">Justify text</option></optgroup>
+    <optgroup label="Image"><option value="image-left">Image left</option><option value="image-center">Image center</option><option value="image-right">Image right</option></optgroup>
+  </select>
+</div>
+<div class="view-controls"><button id="sidePreview" aria-pressed="false" aria-controls="articlePreview">Side Preview</button><div class="view-toggle" role="group" aria-label="Editor mode"><button data-view="write" aria-pressed="false">Raw Markdown</button><button data-view="live" aria-pressed="true" class="selected">Live Edit</button><button data-view="preview" aria-pressed="false">Full Preview</button></div></div>
+</div>
+<div class="workspace" id="workspace" data-view="live">
+<div class="pane write-pane"><textarea id="body" spellcheck="false" placeholder="Start writing in Markdown…" aria-label="Markdown article"></textarea></div>
+<div class="pane live-pane"><div id="liveBody" class="live-body" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Live Markdown editor" aria-multiline="true"></div><iframe id="mathFrame" sandbox="allow-scripts" title="Equation renderer" hidden></iframe></div>
+<div class="pane preview-pane" id="articlePreview">
+<div class="side-preview-controls" id="sidePreviewControls">
+  <label for="previewUpdateMode">Preview updates</label>
+  <select id="previewUpdateMode"><option value="auto">Auto</option><option value="manual">Manual</option></select>
+  <button id="updatePreview" type="button" hidden>Update preview</button>
+  <span id="previewUpdateStatus" role="status"></span>
+</div>
+<iframe id="sidePreviewFrame" sandbox="allow-scripts" title="Side preview"></iframe>
+<iframe id="previewFrame" sandbox="allow-scripts" title="Full preview" hidden></iframe>
+</div>
+</div>
+<footer><span id="stats">0 words</span><span><button id="download" class="text-btn">Export Markdown</button><button id="delete" class="text-btn danger" hidden>Delete published post</button><button id="discard" class="text-btn">Discard draft</button></span></footer></section></main></div>
+<dialog id="repoDialog"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Local repository</h2><p>Select your existing Git clone or clone a fresh copy into a new folder. GitHub authentication is handled by your installed Git.</p><label>Repository folder<input id="repoPath" placeholder="C:\Users\Steven\equinox134.github.io"></label><div class="modal-actions"><button id="clone">Clone from GitHub</button><button id="connect" class="primary">Connect existing folder</button></div><hr><div class="modal-actions"><button id="sync">Sync (fast-forward)</button><button id="push">Push pending commits</button></div><p class="muted">Requires a clean working tree and master branch for Git operations. No force push.</p><pre id="repoMessage" class="message"></pre></dialog>
+<dialog id="reviewDialog"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Review your publication</h2><p>The following files will be committed to master and pushed to GitHub.</p><ul id="reviewPaths"></ul><details><summary>Generated Markdown and front matter</summary><pre id="reviewContent"></pre></details><div class="modal-actions"><button id="cancelReview">Cancel</button><button id="confirmPublish" class="primary">Publish to GitHub</button></div><pre id="publishMessage" class="message"></pre></dialog>
+<dialog id="sourceDialog"><form id="sourceForm"><h2 id="sourceTitle"></h2><label><span id="sourceLabel">Markdown or HTML source</span><textarea id="widgetSource" spellcheck="false" rows="5" autofocus></textarea></label><div class="modal-actions"><button type="button" id="cancelSource">Cancel</button><button type="submit" class="primary">Apply</button></div></form></dialog>
+<dialog id="formatDialog"><form id="formatForm"><h2 id="formatTitle"></h2><label><span id="formatTextLabel"></span><input id="formatText"></label><label id="formatUrlField">URL<input id="formatUrl" placeholder="https://example.com"></label><p id="formatError" role="alert" hidden></p><div class="modal-actions"><button id="cancelFormat" type="button">Cancel</button><button type="submit" class="primary">Apply</button></div></form></dialog>
+<div id="toast" role="status"></div><script src="/live-editor.js"></script><script src="/app.js"></script></body></html>
